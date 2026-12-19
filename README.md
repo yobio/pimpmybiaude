@@ -35,11 +35,11 @@ Les scripts sont chargés dans l'ordre par `index.html` et partagent le même es
 Chaque pièce de `P` dans `js/pieces.js` est décrite par des lignes `[y à plat, x gauche, x droit, x/y gauche sur la photo, x/y droit sur la photo]`. Pour affiner : déformer le contour de la pièce sur la photo dans Inkscape **sans ajouter ni supprimer de nœuds**, puis reporter les points dans ces lignes.
 
 ## À faire
-
-- Dimensions exactes des pièces autres que le Zdal
-- Choix de la taille (T2 pour l'instant)
-- Sauvegarde du projet et annulation
-- Découpe des exports en pages A4
+- [ ]Pouvoir retourner les imags et les agrandir en Ctrl + coin en mode nominal
+- [ ] Dimensions exactes des pièces autres que le Zdal
+- [ ] Choix de la taille (T2 pour l'instant)
+- [ ] Sauvegarde du projet et annulation (contrôle Z)
+- [ ] Découpe des exports en pages A4
 
 ## Licences
 
