@@ -1,0 +1,21 @@
+// Rendu du canvas (à plat et mockup)
+function overlay(ks){ctx.strokeStyle='#7b1328';ctx.fillStyle='#fff';ctx.lineWidth=1.5/view.z;
+ for(const k of ks){const p=P[k];
+  if(tool=='forme'&&k=='dos')mout.pts.forEach(q=>{ctx.fillStyle=q==sel?'#7b1328':'#fff';dot(fwd(p,q))});
+  else if(tool=='curseur'&&cur.vis){const b=bounds(cur,k);if(!b)continue;const C=corners(b),line=[];C.forEach((a,i)=>{const d=C[(i+1)%4];for(let t=0;t<12;t++)line.push(fwd(p,[a[0]+(d[0]-a[0])*t/12,a[1]+(d[1]-a[1])*t/12]))});
+   ctx.setLineDash([7/view.z,5/view.z]);poly(ctx,line);ctx.stroke();ctx.setLineDash([]);C.forEach(q=>dot(fwd(p,q)))}}}
+const c=$('c'),ctx=c.getContext('2d');let wait;
+function draw(){if(!wait)wait=requestAnimationFrame(render)}
+function render(){wait=0;const cw=c.clientWidth,ch=c.clientHeight;c.width=cw;c.height=ch;
+ const [bw,bh]=mode=='plat'?[2990,2780]:[W,W],z=Math.min(cw/bw,ch/bh)*.95;view={z,x:(cw-bw*z)/2,y:(ch-bh*z)/2};ctx.setTransform(z,0,0,z,view.x,view.y);
+ const ks=Object.keys(P).filter(k=>P[k].side==side);
+ if(mode=='plat')for(const k of ks){const p=P[k];ctx.save();ctx.translate(...p.at);ctx.drawImage(tex(k),0,0,p.w,p.h);ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.stroke(p.path);
+   ctx.restore()}
+ 
+ else{const ph=PH[side],base=mk(W,W),b=base.getContext('2d');b.drawImage(ph,0,0,W,W);
+  const fab=mk(W,W),f=fab.getContext('2d');
+  for(const k of ks){const p=P[k],gone=mk(p.w*S,p.h*S),q=gone.getContext('2d');q.scale(S,S);q.fill(p.path);q.globalCompositeOperation='destination-out';q.drawImage(tex(k),0,0,p.w,p.h);
+   const e=mk(W,W);warp(e.getContext('2d'),gone,p);b.globalCompositeOperation='destination-out';for(const[x,y]of[[0,0],[9,0],[-9,0],[0,9],[0,-9]])b.drawImage(e,x,y);warp(f,tex(k),p)}
+  const sh=mk(W,W),s=sh.getContext('2d');s.drawImage(fab,0,0);s.globalCompositeOperation='multiply';s.filter='grayscale(1) brightness(1.85)';s.drawImage(ph,0,0,W,W);s.filter='none';s.globalCompositeOperation='destination-in';s.drawImage(fab,0,0);s.drawImage(ph,0,0,W,W);
+  ctx.drawImage(base,0,0);ctx.drawImage(sh,0,0)}
+ overlay(ks)}
