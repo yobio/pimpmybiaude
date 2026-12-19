@@ -1,2 +1,2 @@
 // État de l'application
-let layers=[mout,{type:'paint',name:'Calque 1',vis:true,strokes:[]}],cur=layers[1],mode='plat',side='dos',tool='pinceau',drag,view,font='UnifrakturMaguntia';
+let layers=[{type:'paint',name:'Calque 1',vis:true,strokes:[]},mout],cur=layers[0],mode='plat',side='dos',tool='pinceau',drag,view,mv=null,sel=null,font='UnifrakturMaguntia';

@@ -9,5 +9,8 @@ function warp(g,img,p){for(const t of tris(p)){const s=t.map(v=>[v[0][0]*S,v[0][
 function conv(p,q,a){let best,m=-1e9;for(const t of tris(p)){const w=bary(q,t[0][a],t[1][a],t[2][a]),n=Math.min(...w);if(n>m){m=n;best=[t,w]}}return[0,1].map(i=>best[1].reduce((s,v,j)=>s+v*best[0][j][1-a][i],0))}
 const fwd=(p,q)=>mode=='plat'?[q[0]+p.at[0],q[1]+p.at[1]]:conv(p,q,0),inv=(p,q)=>mode=='plat'?[q[0]-p.at[0],q[1]-p.at[1]]:conv(p,q,1);
 function bounds(l,k){if(l.type!='paint')return l.piece==k?box(l):null;const a=[];for(const s of l.strokes)if(s.piece==k&&!s.erase)for(const[x,y]of s.pts){const r=s.size/2;a.push([x-r,y-r],[x+r,y+r])}return a.length?box({pts:a}):null}
+const rotp=(v,c,r)=>{const s=Math.sin(r),o=Math.cos(r),x=v[0]-c[0],y=v[1]-c[1];return[c[0]+x*o-y*s,c[1]+x*s+y*o]},cen=b=>[b[0]+b[2]/2,b[1]+b[3]/2];
+function handles(l,k,p){const b=bounds(l,k);if(!b)return null;const c=cen(b),r=l.rot||0,C=corners(b).map(v=>rotp(v,c,r)),Tw=fwd(p,rotp([c[0],b[1]],c,r)),Cw=fwd(p,c),d=Math.hypot(Tw[0]-Cw[0],Tw[1]-Cw[1])||1,g=34/view.z;
+ return{b,c,r,C,Tw,rs:l.type!='mout',R:[Tw[0]+(Tw[0]-Cw[0])/d*g,Tw[1]+(Tw[1]-Cw[1])/d*g]}}
 const corners=([x,y,w,h])=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 function dot(q){const r=6/view.z;ctx.fillRect(q[0]-r,q[1]-r,2*r,2*r);ctx.strokeRect(q[0]-r,q[1]-r,2*r,2*r)}

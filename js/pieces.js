@@ -13,4 +13,4 @@ fd:{n:'Devant droit',side:'face',w:820,h:2778,at:[1520,0],d:"M300 0L670 130Q670 
 mg:{n:'Manche G (face)',side:'face',s:1,w:600,h:1750,at:[0,200],d:SL,r:slr},
 md:{n:'Manche D (face)',side:'face',s:1,w:600,h:1750,at:[2390,200],d:SL,r:mir(slr)}};
 for(const k in P){const p=P[k];p.path=new Path2D(p.d);p.cuts=[];p.r=p.r.map(a=>[...a])}
-const mout={type:'mout',name:'Moütarde',piece:'dos',vis:true,pts:[[370,720],[1270,720],[1270,1250],[370,1250]]};
+const mout={type:'mout',name:'Moütarde',piece:'dos',vis:true,rot:0,cuts:[],pts:[[370,720],[1270,720],[1270,1250],[370,1250]]};

@@ -82,9 +82,22 @@ main{
 }
 
 #tools button{
-	width:78px;
-    padding:12px 4px
+	position:relative;
+	width:46px;
+	height:46px;
+	padding:0;
+	display:grid;
+	place-items:center
 }
+
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tools svg{width:24px;height:24px}
+#layers svg{width:15px;height:15px;display:block}
+
+/* Nom de l'outil au survol */
+#tools button::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;padding:4px 8px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:5}
+#tools button:hover::after,#tools button:focus-visible::after{opacity:1}
+[hidden]{display:none!important}
 
 #w{
 	flex:1;
@@ -178,6 +191,7 @@ input[type=color]{
 }
 
 #layers button{
+	flex:none;
 	font-size:12px;
     padding:4px 6px
 }
