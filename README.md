@@ -1,4 +1,4 @@
-# PimpMyBiaude
+# PimpMyBiaude V1.1
 
 Éditeur de mockups de biaude : on dessine sur les pièces de tissu à plat ou directement sur le mockup, face ou Zdal, puis on exporte les pièces à l'échelle 1:1 pour les décalquer.
 
