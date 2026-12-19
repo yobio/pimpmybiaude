@@ -1,17 +1,16 @@
 # PimpMyBiaude
 
-Éditeur de mockups de biaude (blouse) : on dessine sur les pièces de tissu à plat ou directement sur le mockup, face ou Zdal, puis on exporte les pièces à l'échelle 1:1 pour les décalquer.
+Éditeur de mockups de biaude : on dessine sur les pièces de tissu à plat ou directement sur le mockup, face ou Zdal, puis on exporte les pièces à l'échelle 1:1 pour les décalquer.
 
 ## Lancer en local
 
 Il faut un petit serveur (un `index.html` ouvert directement ne peut pas exporter les images) :
 
 ```
-npm start            # ou : python3 -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Puis ouvrir l'adresse affichée. Aucune dépendance, pas de build.
-
+Puis ouvrir dans un navigateur [localhost:8000](localhost:8000).
 ## Organisation
 
 | Fichier | Rôle |
@@ -34,13 +33,10 @@ Les scripts sont chargés dans l'ordre par `index.html` et partagent le même es
 
 Chaque pièce de `P` dans `js/pieces.js` est décrite par des lignes `[y à plat, x gauche, x droit, x/y gauche sur la photo, x/y droit sur la photo]`. Pour affiner : déformer le contour de la pièce sur la photo dans Inkscape **sans ajouter ni supprimer de nœuds**, puis reporter les points dans ces lignes.
 
-## À faire
-- [ ] Pouvoir retourner les imags et les agrandir en Ctrl + coin en mode nominal
+## À faire (tâches rangées par ordre de priorité)
+- [ ] Ajouter un garde-fou de fermeture de l'onglet : pop-up êtes vous sûr de fermer la page ? Les modifications ne seront pas sauvegardées.
+- [ ] Pouvoir faire tourner les images et les agrandir sans déformation automatiquement.
+- [ ] Sauvegarde du projet (en un seul fichier à télécharger avec les images et tout, on peut meme créer une extension fictive particulière (faut zip))et annulation (contrôle Z,Controle maj Z et pareil avec la touche command)
 - [ ] Dimensions exactes des pièces autres que le Zdal
 - [ ] Choix de la taille (T2 pour l'instant)
-- [ ] Sauvegarde du projet et annulation (contrôle Z)
 - [ ] Découpe des exports en pages A4
-
-## Licences
-
-Vérifier la licence de la police Cloister Black et les droits des photos avant de rendre le dépôt public.
