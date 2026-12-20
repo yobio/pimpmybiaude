@@ -7,7 +7,7 @@
     </head>
 
 <header>
-    <h1>PimpMyBiaude</h1><div id="modes" class="seg"></div><div id="sides" class="seg"></div>
+    <h1>PimpMyBiaude</h1><div id="modes" class="seg"></div><div id="sides" class="seg"></div><div id="hist" class="seg"><button id="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button id="redo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></div>
 </header>
 
 <main>
@@ -23,7 +23,7 @@
     </section>
     <section><h2>Calques</h2><div class="r"><button id="add">Nouveau calque</button></div><div id="layers" style="display:grid;gap:4px"></div><label style="display:block">Importer une image<input type="file" id="img" accept="image/*"></label></section>
     <section><h2>Moütarde</h2><input type="text" id="bq" value="Bucque" aria-label="Bucque"><input type="text" id="nm" value="12-34" aria-label="Num's"><label>Tissu <input type="color" id="mc" value="#7b1328"></label><small>Dans la vue biaude, la moütarde se déplace et se tourne. Pour changer sa forme, ouvre la page Moütarde : outil Points (tire, double-clique sur un bord pour ajouter, Suppr pour retirer) ou Ciseaux.</small></section>
-    <section><h2>Biaude</h2><label>Teinture <input type="color" id="dye" value="#8c8c8c"></label><label>Longueur <input type="range" id="len" min="40" max="100" value="100"></label><label>Manches <input type="range" id="slv" min="0" max="100" value="100"></label><button id="uncut">Annuler le dernier coup de ciseaux</button></section>
+    <section><h2>Biaude</h2><label>Teinture <input type="color" id="dye" value="#8c8c8c"></label><label>Longueur <input type="range" id="len" min="40" max="100" value="100"></label><label>Manches <input type="range" id="slv" min="0" max="100" value="100"></label></section>
     <button id="exp" class="on" style="width:100%">Exporter les pièces (SVG 1:1)</button>
     </aside>
 </main>
@@ -39,5 +39,6 @@
 <script src="js/ui.js"></script>
 <script src="js/export.js"></script>
 <script src="js/main.js"></script>
+<script src="js/history.js"></script>
 
 </html>

@@ -28,5 +28,5 @@ c.onpointermove=e=>{if(!drag){if(pending)hoverCut(world(e));return}const q=world
  const dx=l[0]-drag.last[0],dy=l[1]-drag.last[1],mv=v=>{v[0]+=dx;v[1]+=dy};drag.last=l;
  if(drag.s)drag.s.pts.push(l);
  else if(cur.type=='mout'){cur.pts.forEach(mv);for(const z of cur.cuts){z.line.forEach(mv);mv(z.seed)}}else if(cur.type=='image'){cur.x+=dx;cur.y+=dy}else for(const s of cur.strokes)if(s.piece==drag.k)s.pts=s.pts.map(v=>[v[0]+dx,v[1]+dy]);draw()};
-c.onpointerup=c.onpointercancel=()=>{if(drag?.cut)cutEnd(drag.cut);drag=null;draw()};
-c.ondblclick=e=>{if(mode=='mout'&&tool=='forme'){addPt(world(e));draw()}};
+c.onpointerup=c.onpointercancel=()=>{if(drag?.cut)cutEnd(drag.cut);drag=null;commit();draw()};
+c.ondblclick=e=>{if(mode=='mout'&&tool=='forme'){addPt(world(e));commit();draw()}};

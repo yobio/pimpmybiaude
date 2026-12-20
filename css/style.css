@@ -239,3 +239,6 @@ input[type=color]{
     font-style: normal;
     font-display: swap;
 }
+#hist button{padding:6px 12px}
+#hist svg{width:18px;height:18px;display:block}
+#hist button:disabled{opacity:.35;cursor:default}

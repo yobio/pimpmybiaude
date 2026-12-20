@@ -20,6 +20,7 @@ Puis ouvrir dans un navigateur [localhost:8000](localhost:8000).
 | `js/state.js` | Calques, mode, outil courant |
 | `js/texture.js` | Teinture, calques, découpe, moütarde (bucque et num's) |
 | `js/geometry.js` | Maillage et conversions à plat <-> mockup |
+| `js/history.js` | Annuler / rétablir (Ctrl+Z, Ctrl+Maj+Z, Ctrl+Y) |
 | `js/cut.js` | Découpe aux ciseaux (ligne de coupe, partie à retirer, annulation) |
 | `js/render.js` | Rendu du canvas |
 | `js/tools.js` | Pinceau, gomme, curseur, forme, ciseaux |
