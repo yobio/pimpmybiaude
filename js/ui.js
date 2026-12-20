@@ -24,6 +24,6 @@ group('sides',[['face','Face'],['dos','Zdal']],()=>side,v=>side=v);$('sides').hi
 groups();
 addEventListener('keydown',e=>{if(!['Delete','Backspace'].includes(e.key)||tool!='forme'||mode!='mout'||e.target.matches('input[type=text]'))return;const i=mout.pts.indexOf(sel);if(i<0||mout.pts.length<=3)return;e.preventDefault();mout.pts.splice(i,1);sel=null;drag=null;commit();draw()});
 $('add').onclick=()=>{newLayer();list();commit()};
-$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const k=side=='dos'?'dos':'fg';cur={type:'image',name:f.name.slice(0,14),piece:k,vis:true,img:i,x:200,y:1400,w:500,h:500*i.height/i.width};put(cur);list();draw();commit()};i.src=URL.createObjectURL(f);e.target.value=''};
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const k=side=='dos'?'dos':'fg';IMGBLOB.set(i,f);cur={type:'image',name:f.name.slice(0,14),piece:k,vis:true,img:i,x:200,y:1400,w:500,h:500*i.height/i.width};put(cur);list();draw();commit()};i.src=URL.createObjectURL(f);e.target.value=''};
 const cl=new FontFace('Cloister','url(assets/fonts/CloisterBlack.ttf)');cl.load().then(f=>{document.fonts.add(f);font='Cloister';draw()});
 addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key=='Escape'){pending=null;draw()}});
