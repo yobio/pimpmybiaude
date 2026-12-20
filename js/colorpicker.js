@@ -47,19 +47,29 @@ function buildTab(){const B=$('cp-body');B.replaceChildren();ups=[];
    slider('L',100,()=>hsl()[2]*100,v=>set(2,v/100),()=>`linear-gradient(90deg,#000,${rgb2hex(...hsl2rgb(st.h,hsl()[1],.5))},#fff)`))}
  refresh()}
 ['Palette','HSV','RGB','HSL'].forEach((t,i)=>{const b=el('button',0,t);b.type='button';b.onclick=()=>{tab=i;buildTab()};$('cp-tabs').append(b)});
-function place(){const r=btn.getBoundingClientRect();CP.style.left=Math.max(8,Math.min(r.left,innerWidth-CP.offsetWidth-8))+'px';CP.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-CP.offsetHeight-8))+'px'}
+function place(){if(innerWidth<=700){CP.style.left=CP.style.top='';return}const r=btn.getBoundingClientRect();CP.style.left=Math.max(8,Math.min(r.left,innerWidth-CP.offsetWidth-8))+'px';CP.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-CP.offsetHeight-8))+'px'}
 function openPicker(i,b){inp=i;btn=b;const x=i.value;st={h:0,s:0,v:0};const[h,s,v]=rgb2hsv(...hex2rgb(x));st={h,s,v};$('cp-old').style.background=x;
  $('cp-design').replaceChildren(...designColors().map(h=>sw(h,setHex)));CP.hidden=false;buildTab();place()}
 const closePicker=()=>{if(!CP.hidden){fire('change');CP.hidden=true;inp=null}};
-// Pipette : celle du navigateur si elle existe (n'importe où à l'écran), sinon on prélève un pixel du canevas
+// Pipette : celle du navigateur si elle existe (n'importe où à l'écran), sinon loupe sur le canevas (doigt ou souris)
+const LP=el('canvas'),LB=el('b');LP.id='loupe';LB.id='loupe-hex';LP.width=LP.height=110;LP.hidden=LB.hidden=true;document.body.append(LP,LB);let lastPix=null;
+function loupe(e){const r=c.getBoundingClientRect(),x=Math.round(e.clientX-r.left),y=Math.round(e.clientY-r.top),n=11,d=c.getContext('2d').getImageData(x-5,y-5,n,n).data,g=LP.getContext('2d'),u=LP.width/n,
+  col=i=>rgb2hex(...[0,1,2].map(k=>d[i+k]*d[i+3]/255+255*(1-d[i+3]/255)));
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){g.fillStyle=col((j*n+i)*4);g.fillRect(i*u,j*u,u+.5,u+.5)}
+ g.strokeStyle='#000a';g.lineWidth=1.5;g.strokeRect(5*u+1,5*u+1,u-2,u-2);g.strokeStyle='#fff';g.strokeRect(5*u-1,5*u-1,u+2,u+2);
+ lastPix=col((5*n+5)*4);LP.style.borderColor=LB.style.borderColor=lastPix;LB.textContent=lastPix;
+ const up=e.clientY>200,top=up?e.clientY-192:e.clientY+70;LP.style.left=Math.max(4,Math.min(innerWidth-126,e.clientX-61))+'px';LP.style.top=top+'px';LB.style.left=e.clientX+'px';LB.style.top=top+128+'px';LP.hidden=LB.hidden=false}
+const stopLoupe=()=>{LP.hidden=LB.hidden=true};
+function endPipette(hex){pip=false;stopLoupe();tools();if(hex)setHex(hex);CP.hidden=false;place()}
 $('cp-pip').onclick=async()=>{if(window.EyeDropper){CP.hidden=true;try{setHex((await new EyeDropper().open()).sRGBHex)}catch{}CP.hidden=false;place();return}
- CP.hidden=true;pip=true;c.style.cursor='crosshair'};
-c.addEventListener('pointerdown',e=>{if(!pip)return;e.stopImmediatePropagation();e.preventDefault();const r=c.getBoundingClientRect(),d=c.getContext('2d').getImageData(Math.round(e.clientX-r.left),Math.round(e.clientY-r.top),1,1).data,a=d[3]/255;
- pip=false;tools();setHex(rgb2hex(...[0,1,2].map(i=>d[i]*a+255*(1-a))));CP.hidden=false;place()},true);
+ CP.hidden=true;pip=true;c.style.cursor='crosshair';note_('Glisse sur le dessin, relâche pour choisir')};
+for(const t of['pointerdown','pointermove'])c.addEventListener(t,e=>{if(!pip)return;e.stopImmediatePropagation();e.preventDefault();if(t=='pointerdown')c.setPointerCapture(e.pointerId);loupe(e)},true);
+c.addEventListener('pointerup',e=>{if(!pip||LP.hidden)return;e.stopImmediatePropagation();endPipette(lastPix)},true);
+c.addEventListener('pointercancel',()=>{if(pip)stopLoupe()},true);
 $('cp-hex').oninput=e=>setHex(e.target.value);
 CP.addEventListener('pointerup',()=>fire('change'));CP.addEventListener('change',()=>fire('change'));
 document.addEventListener('pointerdown',e=>{if(!CP.hidden&&!CP.contains(e.target)&&!btn.contains(e.target))closePicker()});
-addEventListener('keydown',e=>{if(e.key=='Escape'){if(pip){pip=false;tools()}closePicker()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(pip){pip=false;stopLoupe();tools()}closePicker()}});
 document.querySelectorAll('input[type=color]').forEach(i=>{const v=i.value;i.type='hidden';i.value=v;const b=el('button','cp-btn');b.type='button';b.setAttribute('aria-label','Choisir une couleur');i.after(b);
  const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value'),paint=()=>b.style.background=d.get.call(i);
  Object.defineProperty(i,'value',{get(){return d.get.call(i)},set(x){d.set.call(i,x);paint()},configurable:true});paint();b.onclick=()=>CP.hidden||inp!=i?openPicker(i,b):closePicker()});
