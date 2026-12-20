@@ -16,7 +16,8 @@ const IC={pinceau:'<path d="M20 4l-9 9"/><path d="M11 13c-3-1-6 1-6 4 0 2-1 3-2 
  ciseaux:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8l12 11M8.5 16L20 5"/>'};
 const TOOLS=[['pinceau','Pinceau',['plat','mock']],['gomme','Gomme',['plat','mock']],['curseur','Déplacer, redimensionner, tourner',['plat','mock']],['forme','Modifier la forme (points)',['mout']],['ciseaux','Ciseaux',['plat','mock','mout']]];
 function tools(){const v=TOOLS.filter(t=>t[2].includes(mode));if(!v.some(t=>t[0]==tool))tool=v[0][0];
- $('tools').replaceChildren(...v.map(([id,n])=>{const b=document.createElement('button');b.innerHTML=ico(IC[id]);b.dataset.tip=n;b.ariaLabel=n;b.className=tool==id?'on':'';b.onclick=()=>{tool=id;tools();draw()};return b}))}
+ $('tools').replaceChildren(...v.map(([id,n])=>{const b=document.createElement('button');b.innerHTML=ico(IC[id]);b.dataset.tip=n;b.ariaLabel=n;b.className=tool==id?'on':'';b.onclick=()=>{tool=id;tools();draw()};return b}));pending=null;c.style.cursor=tool=='ciseaux'?SCISSORS:tool=='curseur'||tool=='forme'?'default':'crosshair'}
+const SCISSORS="url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='%237b1328' stroke-width='2' stroke-linecap='round'><circle cx='6' cy='6' r='3'/><circle cx='6' cy='18' r='3'/><path d='M8.5 8l12 11M8.5 16L20 5'/></svg>\") 6 6, crosshair";
 function groups(){
 group('modes',[['plat','À plat'],['mock','Mockup'],['mout','Moütarde']],()=>mode,v=>{mode=v;mv=null;groups()});
 group('sides',[['face','Face'],['dos','Zdal']],()=>side,v=>side=v);$('sides').hidden=mode=='mout';tools()}
@@ -25,4 +26,5 @@ addEventListener('keydown',e=>{if(!['Delete','Backspace'].includes(e.key)||tool!
 $('add').onclick=()=>{newLayer();list()};
 $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const k=side=='dos'?'dos':'fg';cur={type:'image',name:f.name.slice(0,14),piece:k,vis:true,img:i,x:200,y:1400,w:500,h:500*i.height/i.width};put(cur);list();draw()};i.src=URL.createObjectURL(f);e.target.value=''};
 const cl=new FontFace('Cloister','url(assets/fonts/CloisterBlack.ttf)');cl.load().then(f=>{document.fonts.add(f);font='Cloister';draw()});
-$('uncut').onclick=()=>{if(mode=='mout')mout.cuts=[];else for(const k in P)P[k].cuts=[];draw()};
+$('uncut').onclick=undoCut;
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key=='Escape'){pending=null;draw()}if(e.key=='z'&&(e.ctrlKey||e.metaKey)){e.preventDefault();undoCut()}});
