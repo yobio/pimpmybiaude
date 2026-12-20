@@ -30,6 +30,7 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Le fichier 
 | `js/history.js` | Annuler / rétablir (Ctrl+Z, Ctrl+Maj+Z, Ctrl+Y) |
 | `js/zip.js`, `js/project.js` | Fichier projet `.biaude` (zip), enregistrement, ouverture, garde-fou de fermeture |
 | `js/pdf.js` | Écriture du PDF (export A4) |
+| `js/colorpicker.js` | Sélecteur de couleur (design, palette, HSV, RGB, HSL, pipette) |
 | `js/cut.js` | Découpe aux ciseaux (ligne de coupe, partie à retirer, annulation) |
 | `js/render.js` | Rendu du canvas |
 | `js/tools.js` | Pinceau, gomme, curseur, forme, ciseaux |
