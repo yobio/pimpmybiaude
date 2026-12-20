@@ -20,7 +20,7 @@ c.onpointermove=e=>{if(!drag){if(pending)hoverCut(world(e));return}const q=world
  const l=inv(P[drag.k],q);
  if(drag.rot){let d=ang(l,drag.c)-drag.a0;if(e.shiftKey){const s=Math.PI/12;d=Math.round((drag.r+d)/s)*s-drag.r}
   if(cur.type=='paint')for(const{s,pts}of drag.snap)s.pts=pts.map(v=>rotp(v,drag.c,d));else cur.rot=drag.r+d;return draw()}
- if(drag.anchor){const[ax,ay]=drag.anchor,f=drag.from,u=rotp(l,drag.c,-drag.r);let sx=Math.max(.05,(u[0]-ax)/(f[0]-ax||1)),sy=Math.max(.05,(u[1]-ay)/(f[1]-ay||1));if(e.shiftKey)sx=sy=Math.max(sx,sy);
+ if(drag.anchor){const[ax,ay]=drag.anchor,f=drag.from,u=rotp(l,drag.c,-drag.r);let sx=Math.max(.05,(u[0]-ax)/(f[0]-ax||1)),sy=Math.max(.05,(u[1]-ay)/(f[1]-ay||1));if(e.shiftKey||cur.type=='image')sx=sy=Math.max(sx,sy); // une image garde toujours ses proportions ; Maj fait de même pour le reste
   const T=v=>[ax+(v[0]-ax)*sx,ay+(v[1]-ay)*sy],o=drag.snap;
   if(cur.type=='paint')for(const{s,pts,w}of o){s.pts=pts.map(T);s.size=w*Math.sqrt(sx*sy)}
   else{[cur.x,cur.y]=T([o.x,o.y]);cur.w=o.w*sx;cur.h=o.h*sy;const A=rotp(drag.anchor,drag.c,drag.r),B=rotp(drag.anchor,[cur.x+cur.w/2,cur.y+cur.h/2],drag.r);cur.x+=A[0]-B[0];cur.y+=A[1]-B[1]}

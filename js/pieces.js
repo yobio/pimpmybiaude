@@ -1,4 +1,5 @@
 // Photos, patrons (pièces à plat) et calage sur le mockup
+const SIZE='T2'; // taille du patron (seule T2 existe pour l'instant) : utilisée dans les noms de fichiers et les projets sauvegardés
 const PH={face:new Image,dos:new Image};PH.face.src="assets/img/face.webp";PH.dos.src="assets/img/zdal.webp";
 const BACK="M0 935.433L56.693 2777.953H1587.402L1644.094 935.433C1445.669 935.433 1445.669 226.772 1445.669 226.772L1048.819 0H595.276L198.425 226.772C198.425 226.772 198.425 935.433 0 935.433Z";
 // lignes : [y à plat, x gauche, x droit, mockup xg, yg, xd, yd]

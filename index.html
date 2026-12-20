@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
         <title>PimpMyBiaude</title>
+        <link rel="icon" href="data:,">
         <link rel="stylesheet" href="css/style.css">
     </head>
 
@@ -17,14 +18,26 @@
     </div>
     <aside>
     <section>
+        <h2>Projet</h2>
+        <div class="r"><button id="save" title="Ctrl/⌘ + S">Enregistrer</button><button id="open">Ouvrir…</button></div>
+        <input type="file" id="proj" accept=".biaude,.zip" hidden>
+        <small>Un seul fichier <b>.biaude</b> (une archive zip : le projet + les images). Fermer la page sans enregistrer perd les modifications.</small>
+    </section>
+    <section>
         <h2>Pinceau</h2>
         <label>Couleur <input type="color" id="col" value="#f2c200"></label>
         <label>Taille <input type="range" id="size" min="4" max="150" value="30"></label>
     </section>
-    <section><h2>Calques</h2><div class="r"><button id="add">Nouveau calque</button></div><div id="layers" style="display:grid;gap:4px"></div><label style="display:block">Importer une image<input type="file" id="img" accept="image/*"></label></section>
+    <section><h2>Calques</h2><div class="r"><button id="add">Nouveau calque</button></div><div id="layers" style="display:grid;gap:4px"></div><label style="display:block">Importer une image<input type="file" id="img" accept="image/*"></label><small>Outil Déplacer : coins = agrandir (une image garde ses proportions), rond = tourner (Maj = pas de 15°).</small></section>
     <section><h2>Moütarde</h2><input type="text" id="bq" value="Bucque" aria-label="Bucque"><input type="text" id="nm" value="12-34" aria-label="Num's"><label>Tissu <input type="color" id="mc" value="#7b1328"></label><small>Dans la vue biaude, la moütarde se déplace et se tourne. Pour changer sa forme, ouvre la page Moütarde : outil Points (tire, double-clique sur un bord pour ajouter, Suppr pour retirer) ou Ciseaux.</small></section>
     <section><h2>Biaude</h2><label>Teinture <input type="color" id="dye" value="#8c8c8c"></label><label>Longueur <input type="range" id="len" min="40" max="100" value="100"></label><label>Manches <input type="range" id="slv" min="0" max="100" value="100"></label></section>
-    <button id="exp" class="on" style="width:100%">Exporter les pièces (SVG 1:1)</button>
+    <section>
+        <h2>Export 1:1</h2>
+        <button id="exp" class="on">Exporter les pièces (SVG)</button>
+        <select id="a4sel" aria-label="Pièces à imprimer"></select>
+        <button id="expa4" class="on">Exporter en pages A4 (PDF)</button>
+        <small>Marges 10 mm, recouvrement 10 mm entre pages. Imprimer à 100 % et vérifier la barre de 100 mm.</small>
+    </section>
     </aside>
 </main>
 
@@ -37,8 +50,11 @@
 <script src="js/render.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
 <script src="js/export.js"></script>
 <script src="js/main.js"></script>
 <script src="js/history.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/project.js"></script>
 
 </html>

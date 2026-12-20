@@ -146,7 +146,17 @@ label{
     gap:10px
 }
 
-button,input[type=text],::file-selector-button{
+section small{
+	color:#6b4a52;
+    line-height:1.35
+}
+
+button:disabled{
+	opacity:.4;
+    cursor:default
+}
+
+button,input[type=text],select,::file-selector-button{
 	font:inherit;
 	color:inherit;
 	background:var(--card);
