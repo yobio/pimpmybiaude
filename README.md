@@ -33,6 +33,7 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`. Le fichier 
 | `js/colorpicker.js` | Sélecteur de couleur (design, palette, HSV, RGB, HSL, pipette) |
 | `js/cut.js` | Découpe aux ciseaux (ligne de coupe, partie à retirer, annulation) |
 | `js/render.js` | Rendu du canvas |
+| `js/brush.js` | Pinceau : trait lissé à épaisseur variable (vitesse, pression du stylet) |
 | `js/tools.js` | Pinceau, gomme, curseur, forme, ciseaux |
 | `js/ui.js`, `js/export.js`, `js/main.js` | Panneaux, export SVG et A4, démarrage |
 | `assets/img` | Photos du mockup (face et Zdal), détourées |

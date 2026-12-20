@@ -4,7 +4,7 @@ function keep(p,g){ // zone conservée après découpe
 function content(k,g){const p=P[k];
  for(const l of layers){if(!l.vis)continue;const t=mk(p.w*S,p.h*S),x=t.getContext('2d');x.scale(g.k,g.k);
   t.width=Math.ceil(p.w*g.k);t.height=Math.ceil(p.h*g.k);x.scale(g.k,g.k); // ceil : un canvas tronqué puis étiré à p.w×p.h déformait le contenu (jusqu'à ~300 ppm) quand p.w*k n'est pas entier
-  if(l.type=='paint')for(const s of l.strokes){if(s.piece!=k)continue;x.globalCompositeOperation=s.erase?'destination-out':'source-over';x.strokeStyle=s.color;x.lineWidth=s.size;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...s.pts[0]);for(const q of s.pts)x.lineTo(...q);x.stroke()}
+  if(l.type=='paint')for(const s of l.strokes){if(s.piece!=k)continue;x.globalCompositeOperation=s.erase?'destination-out':'source-over';x.fillStyle=s.color;x.fill(strokePath(s))}
   else if(l.piece==k){x.save();spin(x,l);if(l.type=='image')x.drawImage(l.img,l.x,l.y,l.w,l.h);else drawMout(x,l,g.k);x.restore()}
   g.g.drawImage(t,0,0,t.width/g.k,t.height/g.k)}} // taille réelle du calque en unités de pièce : échelle exactement 1/k
 // Moütarde dessinée dans son propre calque (formes, texte adapté à la taille, découpes)

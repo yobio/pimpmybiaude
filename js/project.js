@@ -26,7 +26,7 @@ function projectModel(){
    let f=ids.get(b);if(!f){f='images/'+(ids.size+1)+'.'+(EXT[b.type]||'bin');ids.set(b,f);files.push({name:f,blob:b})}
    L.push({type:'image',name:l.name,piece:l.piece,vis:l.vis,x:l.x,y:l.y,w:l.w,h:l.h,rot:l.rot||0,file:f})}
   else if(l.type=='mout')L.push({type:'mout',name:l.name,piece:l.piece,vis:l.vis,pts:l.pts.map(q=>[q[0],q[1]]),rot:l.rot||0,cuts:l.cuts.map(cutOf)});
-  else L.push({type:'paint',name:l.name,vis:l.vis,strokes:l.strokes.map(t=>({piece:t.piece,color:t.color,size:t.size,erase:!!t.erase,pts:t.pts.map(q=>[q[0],q[1]])}))})}
+  else L.push({type:'paint',name:l.name,vis:l.vis,strokes:l.strokes.map(t=>({piece:t.piece,color:t.color,size:t.size,erase:!!t.erase,pts:t.pts.map(q=>[q[0],q[1]]),w:t.w?.map(v=>+v.toFixed(3))}))})}
  const cuts={},ui={};for(const k in P)cuts[k]=P[k].cuts.map(cutOf);for(const id of FIELDS)ui[id]=$(id).value;
  return{json:{format:FORMAT,version:VERSION,taille:SIZE,saved:new Date().toISOString(),ui,cur:layers.indexOf(cur),layers:L,cuts},files}}
 async function projectBytes(m){
@@ -59,7 +59,7 @@ async function openProject(file){
    const blob=new Blob([d],{type:MIME[o.file.split('.').pop()]||''}),img=await readImg(blob);IMGBLOB.set(img,blob);
    L.push({type:'image',name:String(o.name),piece:o.piece,vis:!!o.vis,img,x:num(o.x,0),y:num(o.y,0),w:num(o.w,100),h:num(o.h,100),rot:num(o.rot,0)})}
   else if(o.type=='mout'){if(!(o.piece in P))throw Error('pièce inconnue : '+o.piece);L.push({...mout,name:String(o.name),piece:o.piece,vis:!!o.vis,pts:cleanPts(o.pts),rot:num(o.rot,0),cuts:(o.cuts||[]).map(cleanCut),isMout:1})}
-  else if(o.type=='paint')L.push({type:'paint',name:String(o.name),vis:!!o.vis,strokes:o.strokes.filter(t=>t.piece in P&&t.pts.length).map(t=>({piece:t.piece,color:String(t.color),size:num(t.size,10),erase:!!t.erase,pts:cleanPts(t.pts)}))});
+  else if(o.type=='paint')L.push({type:'paint',name:String(o.name),vis:!!o.vis,strokes:o.strokes.filter(t=>t.piece in P&&t.pts.length).map(t=>({piece:t.piece,color:String(t.color),size:num(t.size,10),erase:!!t.erase,pts:cleanPts(t.pts),w:Array.isArray(t.w)?t.w.map(v=>Math.max(.05,Math.min(1.5,+v||1))):undefined}))});
   else throw Error('type de calque inconnu : '+o.type)}
  const cuts={};for(const k in P)cuts[k]=((j.cuts||{})[k]||[]).map(cleanCut);
  const ui={};for(const id of FIELDS)if(typeof(j.ui||{})[id]=='string')ui[id]=j.ui[id];

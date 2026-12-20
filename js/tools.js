@@ -11,7 +11,7 @@ c.onpointerdown=e=>{const q=world(e);drag=null;c.setPointerCapture(e.pointerId);
   const i=h.rs?h.C.findIndex(v=>close(q,fwd(p,v))):-1;if(i>=0){const C0=corners(h.b);drag={...pre,from:C0[i],anchor:C0[(i+2)%4]};return}}
  if(tool=='ciseaux'){drag={cut:{k:hit(q)?.k||null,w:[q]}};return draw()}
  const h=hit(q);if(!h)return;const{k,l}=h;drag={k,last:l};
- if(tool=='pinceau'||tool=='gomme'){if(cur.type!='paint'){cur=layers.findLast(x=>x.type=='paint')||newLayer();list()}drag.s={piece:k,color:$('col').value,size:+$('size').value,erase:tool=='gomme',pts:[l,l]};cur.strokes.push(drag.s)}
+ if(tool=='pinceau'||tool=='gomme'){if(cur.type!='paint'){cur=layers.findLast(x=>x.type=='paint')||newLayer();list()}drag.s={piece:k,color:$('col').value,size:+$('size').value,erase:tool=='gomme',pts:[l],w:[tool=='gomme'?1:.45]};drag.b={t:e.timeStamp,x:e.clientX,y:e.clientY,f:.45};cur.strokes.push(drag.s)}
 
  else{const f=layers.findLast(x=>{const b=x.vis&&bounds(x,k);if(!b)return;const u=rotp(l,cen(b),-(x.rot||0));return u[0]>=b[0]&&u[0]<=b[0]+b[2]&&u[1]>=b[1]&&u[1]<=b[1]+b[3]});if(f){cur=f;list()}else drag=null}
  draw()};
@@ -26,7 +26,7 @@ c.onpointermove=e=>{if(!drag){if(pending)hoverCut(world(e));return}const q=world
   else{[cur.x,cur.y]=T([o.x,o.y]);cur.w=o.w*sx;cur.h=o.h*sy;const A=rotp(drag.anchor,drag.c,drag.r),B=rotp(drag.anchor,[cur.x+cur.w/2,cur.y+cur.h/2],drag.r);cur.x+=A[0]-B[0];cur.y+=A[1]-B[1]}
   return draw()}
  const dx=l[0]-drag.last[0],dy=l[1]-drag.last[1],mv=v=>{v[0]+=dx;v[1]+=dy};drag.last=l;
- if(drag.s)drag.s.pts.push(l);
+ if(drag.s)brushMove(e);
  else if(cur.type=='mout'){cur.pts.forEach(mv);for(const z of cur.cuts){z.line.forEach(mv);mv(z.seed)}}else if(cur.type=='image'){cur.x+=dx;cur.y+=dy}else for(const s of cur.strokes)if(s.piece==drag.k)s.pts=s.pts.map(v=>[v[0]+dx,v[1]+dy]);draw()};
-c.onpointerup=c.onpointercancel=()=>{if(drag?.cut)cutEnd(drag.cut);drag=null;commit();draw()};
+c.onpointerup=c.onpointercancel=()=>{if(drag?.cut)cutEnd(drag.cut);if(drag?.s)endStroke(drag);drag=null;commit();draw()};
 c.ondblclick=e=>{if(mode=='mout'&&tool=='forme'){addPt(world(e));commit();draw()}};

@@ -27,6 +27,7 @@
         <h2>Pinceau</h2>
         <label>Couleur <input type="color" id="col" value="#f2c200"></label>
         <label>Taille <input type="range" id="size" min="4" max="150" value="30"></label>
+        <label>Épaisseur variable <input type="checkbox" id="dyn" checked></label>
     </section>
     <section><h2>Calques</h2><div class="r"><button id="add">Nouveau calque</button></div><div id="layers" style="display:grid;gap:4px"></div><label style="display:block">Importer une image<input type="file" id="img" accept="image/*"></label><small>Outil Déplacer : coins = agrandir (une image garde ses proportions), rond = tourner (Maj = pas de 15°).</small></section>
     <section><h2>Moütarde</h2><input type="text" id="bq" value="Bucque" aria-label="Bucque"><input type="text" id="nm" value="12-34" aria-label="Num's"><label>Tissu <input type="color" id="mc" value="#7b1328"></label><small>Dans la vue biaude, la moütarde se déplace et se tourne. Pour changer sa forme, ouvre la page Moütarde : outil Points (tire, double-clique sur un bord pour ajouter, Suppr pour retirer) ou Ciseaux.</small></section>
@@ -48,6 +49,7 @@
 <script src="js/geometry.js"></script>
 <script src="js/cut.js"></script>
 <script src="js/render.js"></script>
+<script src="js/brush.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/pdf.js"></script>
